@@ -1,0 +1,59 @@
+PDB Hydrogen & HETATM Removal Tool
+A Python utility for cleaning PDB (Protein Data Bank) structure files prior to molecular docking simulations. Removes specific hydrogen atoms and non-standard residues (HETATM/CONECT records) to produce a clean protein structure ready for docking workflows.
+
+What it does
+When preparing a protein structure for molecular docking (e.g. in AutoDock Vina or AutoDock 4), raw PDB files often contain:
+
+Hydrogen atoms that interfere with docking calculations
+HETATM records (ligands, water molecules, ions)
+CONECT records that are unnecessary for docking
+
+This script filters all of the above and outputs a clean filtered_protein.pdb file.
+
+Use case
+This tool was developed as part of a computational drug discovery workflow targeting antibiotic-resistant bacterial proteins. The example file used during development was an OXA-type beta-lactamase structure co-crystallized with Meropenem (OXADoubleMeropenem.pdb).
+
+Requirements
+
+Python 3.x
+Biopython
+
+Install dependencies:
+bashpip install biopython
+
+How to use
+Run the notebook or script and choose one of two input methods:
+Option 1 — Fetch directly from RCSB PDB by ID:
+Enter your choice (1 or 2): 1
+Enter PDB ID: 1TQN
+Option 2 — Use a local PDB file:
+Enter your choice (1 or 2): 2
+Enter the path to your PDB file: /path/to/your/protein.pdb
+The output file filtered_protein.pdb will be saved in your working directory.
+
+Hydrogen atoms removed
+The following hydrogen atom names are removed during filtering:
+HG1, HD1, HD2, HB1, HB2, 1HG1, HE1, HN, HN1, HT1, HT, HA1, H, 1H1
+These correspond to polar and non-polar hydrogens commonly added by structure preparation tools that are incompatible with standard docking force fields.
+
+Output
+FileDescriptionfiltered_protein.pdbCleaned protein structure with hydrogens and HETATM records removed
+
+Part of a larger workflow
+This script fits into the following computational drug discovery pipeline:
+Raw PDB structure
+      ↓
+Hydrogen & HETATM removal  ← this script
+      ↓
+Energy minimization (e.g. UCSF Chimera / PyMOL)
+      ↓
+Grid box preparation
+      ↓
+Molecular docking (AutoDock / AutoDock Vina)
+      ↓
+Binding affinity analysis
+
+Author
+Mohammad Mohtasham
+Bioinformatics Researcher | Computational Drug Discovery
+LinkedIn • mohtasham.micro@gmail.com
